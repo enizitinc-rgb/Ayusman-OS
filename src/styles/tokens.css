@@ -1,0 +1,246 @@
+/* Ayusman OS · Living Sage × Clean Marble × Frosted Glass Design System */
+
+:root {
+  /* Core Palette — Living Sage & Clean Marble */
+  --color-ground: #F8FAF7;          /* Porcelain White */
+  --color-surface: #FFFFFF;         /* Pure Surface */
+  --color-surface-subtle: #F0F0E9;  /* Warm Stone */
+  --color-mist-sage: #E8F0E6;       /* Mist Sage */
+  --color-living-sage: #C5D9C1;     /* Living Sage */
+  --color-botanical: #739477;       /* Botanical Green */
+  --color-accent: #315D3D;          /* Forest Green */
+  --color-accent-hover: #264A30;    /* Deep Forest Hover */
+  --color-accent-active: #1D3B25;   /* Forest Pressed */
+  --color-accent-tint: #E8F0E6;     /* Mist Sage Tint */
+
+  /* Ink & Borders */
+  --color-ink: #253329;             /* Deep Text */
+  --color-ink-muted: #5F6B62;       /* Accessible Secondary Text (WCAG AA on Porcelain/White) */
+  --color-ink-soft: #778179;        /* Muted Meta / Captions */
+  --color-border: #E5EAE4;          /* Soft Border */
+  --color-border-strong: #CBD6CA;   /* Elevated Sage Border */
+
+  /* Functional Clinical Semantics (Restrained, High-Contrast) */
+  --color-stable: #236B46;          /* Restrained Emerald */
+  --color-stable-tint: #EAF4EE;
+  --color-stable-border: #C2DFCE;
+
+  --color-urgent: #8D5B10;          /* Muted Amber (Waiting) */
+  --color-urgent-tint: #FDF6E8;
+  --color-urgent-border: #EAD5A8;
+
+  --color-warning: #A64D1E;         /* Soft Orange (Warning) */
+  --color-warning-tint: #FCF1EA;
+  --color-warning-border: #ECC9B4;
+
+  --color-critical: #B42C2C;        /* Controlled Clinical Red (Emergency) */
+  --color-critical-tint: #FCEEEE;
+  --color-critical-border: #EDC4C4;
+
+  --color-info: #2C5C84;            /* Muted Blue (Informational) */
+  --color-info-tint: #EDF4FA;
+  --color-info-border: #C4D9EC;
+
+  /* Frosted Glass Surfaces (Selective Architectural Partitions) */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(248, 250, 247, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-sage-border: rgba(197, 217, 193, 0.55);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-blur: blur(14px);
+  --color-backdrop: rgba(37, 51, 41, 0.28);
+
+  /* Elevation & Ambient Shadows */
+  --shadow-xs: 0 1px 2px rgba(37, 51, 41, 0.04);
+  --shadow-sm: 0 2px 8px rgba(37, 51, 41, 0.05), 0 1px 2px rgba(37, 51, 41, 0.03);
+  --shadow-md: 0 8px 24px rgba(37, 51, 41, 0.08), 0 2px 6px rgba(37, 51, 41, 0.04);
+  --shadow-lg: 0 18px 44px rgba(37, 51, 41, 0.12), 0 4px 12px rgba(37, 51, 41, 0.05);
+
+  /* Typography */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Geometry */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --rail-width: 248px;
+  --topbar-height: 60px;
+  --drawer-width: 580px;
+
+  /* Motion Tokens */
+  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 220ms;
+  --dur-drawer: 260ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> modal rules (Modern Web Guidance + Frosted Glass) */
+dialog {
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-lg);
+  max-width: min(680px, calc(100vw - 24px));
+  width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: modal-in var(--dur-med) var(--ease-natural);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: var(--color-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Motion Keyframes */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print support */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: var(--color-surface);
+  }
+}
